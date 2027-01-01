@@ -1,17 +1,19 @@
 # CasperLukeT
 
-Krótkie intro prowadzące do [mojego profilu na GitHubie](https://github.com/CasperLukeT). Na czarnym tle składa się reaktor łukowy, zapala się niebieskie światło i pojawia się metaliczny napis CasperLukeT. Po pięciu sekundach przeglądarka automatycznie otwiera profil.
+A short arc reactor intro that leads to [my GitHub profile](https://github.com/CasperLukeT). The reactor assembles against a black background, lights up blue, and reveals the CasperLukeT name in metal.
 
-Przycisk **Skip** i klawisz **Escape** pozwalają przejść od razu. Nie ma dodatkowej strony pomiędzy animacją a GitHubem.
+[Open the intro](https://casperluket.github.io/) · [Replay the animation](https://casperluket.github.io/?intro=1)
 
-Intro wyświetla się raz w danym profilu przeglądarki. Zapis w `localStorage` powstaje dopiero po zakończeniu filmu albo po wybraniu Skip. Przy kolejnych wejściach od razu otwiera się GitHub. Nieudana próba odtworzenia nie jest zapisywana jako obejrzana. Wyczyszczenie danych strony, inna domena, inne urządzenie lub inny profil przeglądarki pozwalają zobaczyć intro ponownie.
+The animation runs for five seconds, then opens my profile automatically. **Skip** and **Escape** take you there immediately.
 
-Do ponownego sprawdzenia animacji wystarczy dopisać `?intro=1` do adresu strony, np. [casperluket.github.io/?intro=1](https://casperluket.github.io/?intro=1). Ten tryb działa także po wcześniejszym obejrzeniu; po filmie nadal przechodzi do GitHuba.
+It plays once per browser profile for this site. The visit is saved in `localStorage` only after the video finishes or you choose Skip. Later visits go straight to GitHub. An interrupted or failed playback is not saved as watched. Clearing site data or using another browser profile lets it play again.
 
-Wideo zachowuje proporcje i mieści się w oknie również na szerokim monitorze. Jest bez dźwięku. Gdy przeglądarka blokuje automatyczne odtwarzanie, pojawia się przycisk **Play intro**. Jeśli plik jest niedostępny albo odtwarzanie się zawiesi, otwiera się profil. W zwykłym trybie brak dostępu do pamięci przeglądarki lub włączone ograniczenie ruchu również pomijają animację.
+This is a separate **GitHub Pages** site. Visiting `github.com/CasperLukeT` directly opens the regular GitHub profile; it does not run this intro. Use the Pages link to enter through the animation. Adding `?intro=1` replays it even if it has already been watched.
 
-Strona korzysta ze zwykłego HTML, CSS i JavaScriptu. Pliki `index.html`, `styles.css`, `intro.js` oraz folder `assets` powinny leżeć w głównym katalogu repozytorium. W **Settings → Pages** należy wybrać **Deploy from a branch**, gałąź `main` i folder `/ (root)`.
+The video is silent and fits inside the window on desktop and mobile. If autoplay is blocked, **Play intro** starts it with a click. A missing video or stalled playback falls back to the profile. Reduced motion preferences and unavailable browser storage also bypass the animation in normal mode.
 
-Przy aktualizacji wystarczy nadpisać pliki w tym samym repozytorium. Wersja z automatycznym przekierowaniem ma osobny klucz pamięci, więc wcześniejszy zapis ze strony startowej nie blokuje jej pierwszego odtworzenia. Nie zmieniaj klucza `casperluket:intro:redirect:v2` przy zwykłych aktualizacjach.
+Built with HTML, CSS and JavaScript. No dependencies or build step. Keep `index.html`, `styles.css`, `intro.js` and the `assets` folder at the repository root. For GitHub Pages, select **Settings → Pages → Deploy from a branch → main → / (root)**.
 
-Do testu lokalnego można uruchomić `python -m http.server 8000` w katalogu projektu i otworzyć [localhost:8000/?intro=1](http://localhost:8000/?intro=1).
+For a local preview, run `python -m http.server 8000` in the project folder and open [localhost:8000/?intro=1](http://localhost:8000/?intro=1).
+
+The storage key is `casperluket:intro:redirect:v2`. Keep it unchanged during routine updates so returning visitors do not have to watch the intro again.
