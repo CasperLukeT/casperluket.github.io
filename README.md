@@ -1,10 +1,12 @@
 # CasperLukeT
 
-A short arc reactor intro that leads to [my GitHub profile](https://github.com/CasperLukeT). The reactor assembles against a black background, lights up blue, and reveals the CasperLukeT name in metal.
+Hey, I'm **Kacper Tonn**! My friends call me **Tony Stark**, so I made this little intro :)
+
+A small nod to Iron Man: an arc reactor assembles against a black background, lights up blue, and reveals my username in metal before taking you to [my GitHub profile](https://github.com/CasperLukeT).
 
 [Open the intro](https://casperluket.github.io/) · [Replay the animation](https://casperluket.github.io/?intro=1)
 
-The animation runs for five seconds, then opens my profile automatically. **Skip** and **Escape** take you there immediately.
+The animation lasts five seconds. Click **Skip** or press **Escape** to head straight to my profile.
 
 It plays once per browser profile for this site. The visit is saved in `localStorage` only after the video finishes or you choose Skip. Later visits go straight to GitHub. An interrupted or failed playback is not saved as watched. Clearing site data or using another browser profile lets it play again.
 
