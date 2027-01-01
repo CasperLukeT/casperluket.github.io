@@ -1,27 +1,17 @@
 # CasperLukeT
 
-Moja strona startowa z krótkim intro inspirowanym reaktorem łukowym z Iron Mana. Reaktor składa się z części, zapala się niebieskie światło, a pod nim pojawia się metaliczny napis CasperLukeT.
+Krótkie intro prowadzące do [mojego profilu na GitHubie](https://github.com/CasperLukeT). Na czarnym tle składa się reaktor łukowy, zapala się niebieskie światło i pojawia się metaliczny napis CasperLukeT. Po pięciu sekundach przeglądarka automatycznie otwiera profil.
 
-Chciałem, żeby intro było dodatkiem do strony, więc pokazuje się tylko przy pierwszej wizycie. Trwa pięć sekund, nie ma dźwięku i można je od razu pominąć przyciskiem **Skip** albo klawiszem **Escape**. Po zakończeniu odsłania stronę.
+Przycisk **Skip** i klawisz **Escape** pozwalają przejść od razu. Nie ma dodatkowej strony pomiędzy animacją a GitHubem.
 
-Przeglądarka zapamiętuje wizytę w `localStorage`. Odświeżenie, nowa karta czy powrót następnego dnia nie uruchamiają filmu ponownie. Wyczyszczenie danych strony, inny profil przeglądarki lub inne urządzenie oznaczają nową pierwszą wizytę.
+Intro wyświetla się raz w danym profilu przeglądarki. Zapis w `localStorage` powstaje dopiero po zakończeniu filmu albo po wybraniu Skip. Przy kolejnych wejściach od razu otwiera się GitHub. Nieudana próba odtworzenia nie jest zapisywana jako obejrzana. Wyczyszczenie danych strony, inna domena, inne urządzenie lub inny profil przeglądarki pozwalają zobaczyć intro ponownie.
 
-Strona korzysta ze zwykłego HTML, CSS i JavaScriptu. Treść znajduje się w `index.html`, wygląd w `styles.css`, a obsługa intro w `intro.js`. Film jest w folderze `assets`. Nie trzeba instalować dodatkowych bibliotek ani niczego budować.
+Do ponownego sprawdzenia animacji wystarczy dopisać `?intro=1` do adresu strony, np. [casperluket.github.io/?intro=1](https://casperluket.github.io/?intro=1). Ten tryb działa także po wcześniejszym obejrzeniu; po filmie nadal przechodzi do GitHuba.
 
-Jeśli film się nie załaduje, strona otwiera się bez niego. Intro jest też pomijane przy włączonym ograniczeniu ruchu w ustawieniach systemu.
+Wideo zachowuje proporcje i mieści się w oknie również na szerokim monitorze. Jest bez dźwięku. Gdy przeglądarka blokuje automatyczne odtwarzanie, pojawia się przycisk **Play intro**. Jeśli plik jest niedostępny albo odtwarzanie się zawiesi, otwiera się profil. W zwykłym trybie brak dostępu do pamięci przeglądarki lub włączone ograniczenie ruchu również pomijają animację.
 
-Stronę można opublikować przez GitHub Pages: pliki trafiają do głównego katalogu repozytorium, a w **Settings → Pages** należy wybrać **Deploy from a branch**, gałąź `main` i folder `/ (root)`.
+Strona korzysta ze zwykłego HTML, CSS i JavaScriptu. Pliki `index.html`, `styles.css`, `intro.js` oraz folder `assets` powinny leżeć w głównym katalogu repozytorium. W **Settings → Pages** należy wybrać **Deploy from a branch**, gałąź `main` i folder `/ (root)`.
 
-Do sprawdzenia lokalnie wystarczy prosty serwer, na przykład z Pythona, uruchomiony w katalogu projektu:
+Przy aktualizacji wystarczy nadpisać pliki w tym samym repozytorium. Wersja z automatycznym przekierowaniem ma osobny klucz pamięci, więc wcześniejszy zapis ze strony startowej nie blokuje jej pierwszego odtworzenia. Nie zmieniaj klucza `casperluket:intro:redirect:v2` przy zwykłych aktualizacjach.
 
-```sh
-python -m http.server 8000
-```
-
-Potem stronę można otworzyć pod adresem [localhost:8000](http://localhost:8000).
-
-Żeby ponownie sprawdzić intro, można usunąć jego zapis w konsoli przeglądarki na tej stronie i ją odświeżyć:
-
-```js
-localStorage.removeItem('casperluket:intro:seen');
-```
+Do testu lokalnego można uruchomić `python -m http.server 8000` w katalogu projektu i otworzyć [localhost:8000/?intro=1](http://localhost:8000/?intro=1).
