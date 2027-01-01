@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#08090b">
+    <meta name="description" content="CasperLukeT — moja strona w sieci.">
+    <title>CasperLukeT</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css">
+    <!-- Celowo bez defer: wybór intro następuje przed pierwszym rysowaniem strony. -->
+    <script src="./intro.js"></script>
+  </head>
+  <body>
+    <section id="intro" class="intro" role="dialog" aria-modal="true" aria-label="Intro CasperLukeT" hidden>
+      <video id="intro-video" class="intro__video" data-src="./assets/CasperLukeT_intro.mp4"
+        muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+      <button id="intro-skip" class="intro__skip" type="button" aria-label="Skip — pomiń intro">Skip <span aria-hidden="true">↗</span></button>
+      <p class="sr-only">Animacja potrwa około pięciu sekund. Możesz ją pominąć przyciskiem Skip lub klawiszem Escape.</p>
+    </section>
+
+    <!-- POCZĄTEK TWOJEJ STRONY. Możesz podmienić zawartość #site na własny HTML. -->
+    <div id="site" class="site">
+      <a class="skip-to-content" href="#main">Przejdź do treści</a>
+      <header class="header">
+        <a class="wordmark" href="./" aria-label="CasperLukeT — strona główna"><span class="monogram" aria-hidden="true">CL</span><span>CasperLukeT</span></a>
+        <a class="header__link" href="https://github.com/CasperLukeT">GitHub <span aria-hidden="true">↗</span></a>
+      </header>
+      <main id="main" class="hero">
+        <p class="eyebrow">Witaj na mojej stronie</p>
+        <h1 id="page-title" tabindex="-1">CasperLukeT</h1>
+        <p class="hero__text">Moje miejsce w sieci.</p>
+        <a class="button" href="https://github.com/CasperLukeT">Przejdź do GitHuba <span aria-hidden="true">↗</span></a>
+      </main>
+      <footer class="footer"><span>CasperLukeT</span><span class="footer__line" aria-hidden="true"></span></footer>
+    </div>
+    <!-- KONIEC TWOJEJ STRONY. -->
+  </body>
+</html>
